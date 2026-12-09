@@ -73,10 +73,10 @@ DEFAULT_RULE_WEIGHTS: Dict[str, float] = {
 class Settings:
     """Centralized backend settings for Scam-Call Detection System."""
 
-    app_name: str = "AI Scam-Call Detection Backend"
+    app_name: str = "EdgeRunner Guardian Detection Backend"
     app_version: str = "1.0.0"
 
-    # Sarvam AI configuration (loaded exclusively from environment variables)
+    # Sarvam configuration (loaded exclusively from environment variables)
     sarvam_api_key: str = field(default_factory=lambda: os.getenv("SARVAM_API_KEY", ""))
     sarvam_base_url: str = field(
         default_factory=lambda: os.getenv("SARVAM_BASE_URL", "https://api.sarvam.ai")

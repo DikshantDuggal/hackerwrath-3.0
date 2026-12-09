@@ -47,7 +47,7 @@ $VenvPython = "D:\edgerunner guardian frontend\backend\.venv\Scripts\python.exe"
 if (Test-Path $VenvPython) {
     $PythonExe = $VenvPython
 } else {
-    $PythonExe = "C:\Users\diksh\AppData\Local\Programs\Python\Python311\python.exe"
+    $PythonExe = "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
     if (-not (Test-Path $PythonExe)) {
         $PythonCmd = Get-Command python -ErrorAction SilentlyContinue
         if ($PythonCmd) {

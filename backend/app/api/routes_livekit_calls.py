@@ -90,14 +90,14 @@ async def accept_call(
     request: Optional[CallActionRequest] = None,
     manager: LiveKitCallManager = Depends(get_livekit_manager),
 ) -> CallActionResponse:
-    """Accepts an incoming call, activating audio and AI scam detection."""
+    """Accepts an incoming call, activating audio and real-time scam detection."""
     user_id = request.user_id if request else None
     call = manager.accept_call(call_id.strip(), user_id=user_id)
     return CallActionResponse(
         call_id=call.call_id,
         status=call.status,
         updated_at=call.accepted_at or time.time(),
-        message="Call accepted successfully. Audio session and AI scam detection active.",
+        message="Call accepted successfully. Audio session and Guardian scam detection active.",
     )
 
 
@@ -125,7 +125,7 @@ async def end_call(
     request: Optional[CallActionRequest] = None,
     manager: LiveKitCallManager = Depends(get_livekit_manager),
 ) -> CallActionResponse:
-    """Terminates an ongoing call and tears down AI audio processing workers."""
+    """Terminates an ongoing call and tears down audio processing workers."""
     user_id = request.user_id if request else None
     reason = request.reason if request else None
     call = manager.end_call(call_id.strip(), user_id=user_id, reason=reason)

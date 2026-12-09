@@ -1,7 +1,7 @@
 # EdgeRunner Guardian V2 — Comprehensive Launch & Verification Guide
 
 ## Executive Summary
-EdgeRunner Guardian V2 is a real-time, multilingual AI-driven scam call and message interception system designed for Android and modern communication platforms. It features a hybrid multi-layer defense engine (deterministic regex safety rules, ICFD calibrated classifier, and contextual directors), real-time Sarvam Saaras multilingual STT speech processing, a unified Telegram Bot & Audio ingestion bridge, and a responsive native Android client with real-time WebSocket event synchronization.
+EdgeRunner Guardian V2 is a real-time, multilingual ML-driven scam call and message interception system designed for Android and modern communication platforms. It features a hybrid multi-layer defense engine (deterministic regex safety rules, ICFD calibrated classifier, and contextual directors), real-time Sarvam Saaras multilingual STT speech processing, a unified Telegram Bot & Audio ingestion bridge, and a responsive native Android client with real-time WebSocket event synchronization.
 
 ---
 
@@ -97,7 +97,7 @@ The Guardian V2 detection pipeline employs four cooperating defense layers:
 ## D. Telegram Bridge Architecture & Telephony Constraints
 
 ### Verified Capabilities
-- **Bot Identity:** Integrated via official Telegram Bot API (`@EdgingToRunner_bot`, Target Chat: `7391483991`).
+- **Bot Identity:** Integrated via official Telegram Bot API (`@your_guardian_bot`, Target Chat: `<YOUR_CHAT_ID>`).
 - **Text Message Ingestion:** Processes incoming private messages, runs scam risk analysis, replies to Telegram with structured alerts, and synchronizes with the Android application.
 - **Voice Note Ingestion:** Downloads voice attachments (`.oga`, `.ogg`, `.mp3`), sends raw audio to Sarvam `saaras:v3` for speech-to-text transcription, evaluates transcripts through the scam engine, and alerts users.
 - **Bot Commands:**
@@ -169,7 +169,7 @@ Expected output:
 {
   "status": "ok",
   "working": true,
-  "service": "AI Scam-Call Detection Backend",
+  "service": "EdgeRunner Guardian Detection Backend",
   "stt_provider": "sarvam_saaras_v3",
   "rules_engine_rules_count": 10,
   "telegram_configured": true

@@ -1,5 +1,5 @@
 """
-LiveKit Server-Side AI Audio Ingestion & Scam Detection Worker.
+LiveKit Server-Side Audio Ingestion & Scam Detection Worker.
 Connects to active LiveKit calling rooms via livekit.rtc, subscribes to each participant's
 microphone track independently, and streams 16kHz PCM audio frames into the
 multi-channel LiveAudioSession for real-time STT and scam risk scoring.
@@ -110,7 +110,7 @@ class LiveKitScamDetectionWorker:
                     "call_id": self.call_id,
                     "room_id": self.room_id,
                     "status": "active_simulated",
-                    "notice": "AI Scam Analysis is active on this call.",
+                    "notice": "Guardian Scam Analysis is active on this call.",
                 }
             )
             return
@@ -165,12 +165,12 @@ class LiveKitScamDetectionWorker:
                 )
 
             logger.info(
-                "AI Worker connecting to LiveKit room '%s' at '%s'",
+                "Detection Worker connecting to LiveKit room '%s' at '%s'",
                 self.room_id,
                 self.settings.livekit_url,
             )
             await room.connect(self.settings.livekit_url, token_resp.token)
-            logger.info("AI Worker connected to LiveKit room '%s'", self.room_id)
+            logger.info("Detection Worker connected to LiveKit room '%s'", self.room_id)
 
             await self.broadcaster.broadcast(
                 {
@@ -178,7 +178,7 @@ class LiveKitScamDetectionWorker:
                     "call_id": self.call_id,
                     "room_id": self.room_id,
                     "status": "connected",
-                    "notice": "AI Scam Analysis is active on this call.",
+                    "notice": "Guardian Scam Analysis is active on this call.",
                 }
             )
 
@@ -190,7 +190,7 @@ class LiveKitScamDetectionWorker:
             pass
         except Exception as exc:
             logger.error(
-                "Error in LiveKit AI Worker for call '%s': %s",
+                "Error in LiveKit Detection Worker for call '%s': %s",
                 self.call_id,
                 exc,
                 exc_info=True,
@@ -279,7 +279,7 @@ class LiveKitScamDetectionWorker:
             self._room = None
 
         await self.audio_session.stop_and_flush()
-        logger.info("AI Worker stopped and flushed for call '%s'", self.call_id)
+        logger.info("Detection Worker stopped and flushed for call '%s'", self.call_id)
 
     def stop(self) -> None:
         """Stops the worker immediately."""
@@ -295,14 +295,14 @@ class LiveKitScamDetectionWorker:
 
 
 class LiveKitWorkerManager:
-    """Manages active server-side AI workers for all concurrent LiveKit calls."""
+    """Manages active server-side detection workers for all concurrent LiveKit calls."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._workers: Dict[str, LiveKitScamDetectionWorker] = {}
 
     def start_worker_for_call(self, call: LiveKitCallDetail) -> LiveKitScamDetectionWorker:
-        """Creates and starts an AI detection worker for an accepted call."""
+        """Creates and starts a detection worker for an accepted call."""
         with self._lock:
             existing = self._workers.get(call.call_id)
             if existing and existing.is_running:
@@ -311,7 +311,7 @@ class LiveKitWorkerManager:
             worker = LiveKitScamDetectionWorker(call=call)
             self._workers[call.call_id] = worker
             worker.start()
-            logger.info("Registered and started AI worker for call '%s'", call.call_id)
+            logger.info("Registered and started detection worker for call '%s'", call.call_id)
             return worker
 
     def stop_worker_for_call(self, call_id: str) -> None:
@@ -320,7 +320,7 @@ class LiveKitWorkerManager:
             worker = self._workers.pop(call_id.strip(), None)
             if worker:
                 worker.stop()
-                logger.info("Unregistered and stopped AI worker for call '%s'", call_id)
+                logger.info("Unregistered and stopped detection worker for call '%s'", call_id)
 
     def get_worker(self, call_id: str) -> Optional[LiveKitScamDetectionWorker]:
         with self._lock:

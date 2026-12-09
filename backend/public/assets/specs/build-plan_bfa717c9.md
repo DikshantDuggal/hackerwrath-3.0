@@ -8,8 +8,8 @@ What to build, in what order, and how we know each step works. Read `AGENTS.md` 
 
 | Lane | Owner | Builds |
 |---|---|---|
-| Android | Android dev (+ Codex) | Seller app in `android/` |
-| Backend | Backend dev (+ Codex) | API and worker in `backend/` |
+| Android | Android dev | Seller app in `android/` |
+| Backend | Backend dev | API and worker in `backend/` |
 | Design and web | Designer | Theme files for the app, buyer page in `web/`, sounds, alert strings with the language speakers |
 | Languages | Hindi and Punjabi speakers | Phrase lists, alert strings, spoken clips, scenario recordings |
 

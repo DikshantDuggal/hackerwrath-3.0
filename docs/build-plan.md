@@ -10,8 +10,8 @@ What to build, in what order, and how we know each step works. Read `AGENTS.md` 
 
 | Lane | Owner | Builds |
 |---|---|---|
-| Android | Android dev (+ Codex) | The protected user's app in `android/` |
-| Backend | Backend dev (+ Codex) | Webhooks, engine, detection, app channel in `backend/` |
+| Android | Android dev | The protected user's app in `android/` |
+| Backend | Backend dev | Webhooks, engine, detection, app channel in `backend/` |
 | Design | Designer | Theme files for the app, sounds, alert strings with the language speakers |
 | Languages | Hindi and Punjabi speakers | Phrase lists, alert strings, spoken clips, scenario recordings |
 

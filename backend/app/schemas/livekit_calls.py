@@ -25,7 +25,7 @@ class CallStartRequest(BaseModel):
     recipient_id: str = Field(min_length=1, description="Target recipient username or user ID")
     caller_id: Optional[str] = Field(default=None, description="Initiating caller username or user ID")
     language_code: str = Field(default="auto", description="Primary or auto speech language")
-    enable_scam_detection: bool = Field(default=True, description="Enable AI real-time scam call analysis")
+    enable_scam_detection: bool = Field(default=True, description="Enable real-time scam call analysis")
 
 
 class CallStartResponse(BaseModel):
@@ -39,7 +39,7 @@ class CallStartResponse(BaseModel):
     created_at: float
     ai_detection_active: bool = True
     consent_notice: str = (
-        "AI-assisted scam call analysis is active for safety on this call. "
+        "Real-time automated scam call analysis is active for safety on this call. "
         "Participant speech is transcribed and evaluated in real time for fraud detection."
     )
 
@@ -77,7 +77,7 @@ class CallTokenResponse(BaseModel):
     participant_name: str
     expires_in_seconds: int
     ai_notice: str = (
-        "Notice: EdgeRunner AI Guardian is active in this room. "
+        "Notice: EdgeRunner Guardian is active in this room. "
         "Audio is analyzed independently per participant for scam warning protection."
     )
 

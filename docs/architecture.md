@@ -1,6 +1,6 @@
 # Edgerunners Live Scam Protection: Architecture (Twilio)
 
-How the demo is built, end to end. Read this with `AGENTS.md` (rules for coding agents) and `docs/build-plan.md` (what to build, in order). Requirement numbers like R4 and A11 refer to *Edgerunners-Scam-Protection-Requirements-v2.0*. The Twilio design follows `PROJECT_CONTEXT.md`.
+How the demo is built, end to end. Read this with `AGENTS.md` (engineering rules for contributors) and `docs/build-plan.md` (what to build, in order). Requirement numbers like R4 and A11 refer to *Edgerunners-Scam-Protection-Requirements-v2.0*. The Twilio design follows `PROJECT_CONTEXT.md`.
 
 Facts about Twilio and Sarvam were checked against their docs on 22 Oct 2026 (links at the end). Anything marked **(verify)** wasn't confirmed in the docs; check it during the morning risk test before building on it.
 

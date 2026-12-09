@@ -1,7 +1,7 @@
 """
 LiveKit Internet Calling & Room Management Service.
 Handles call session lifecycles (start, accept, reject, end), participant authentication,
-LiveKit Cloud room token minting, and AI scam detection orchestration.
+LiveKit Cloud room token minting, and real-time scam detection orchestration.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ class LiveKitCallManager:
     """
     Thread-safe state manager for LiveKit Internet Calling.
     Coordinates room creation, token generation, call state transitions,
-    and triggering server-side AI scam detection workers.
+    and triggering server-side scam detection workers.
     """
 
     def __init__(self, settings: Optional[Settings] = None) -> None:
@@ -148,7 +148,7 @@ class LiveKitCallManager:
     def accept_call(self, call_id: str, user_id: Optional[str] = None) -> LiveKitCallDetail:
         """
         Transitions call state from RINGING to ACTIVE.
-        Triggers the AI scam detection worker if enabled.
+        Triggers the scam detection worker if enabled.
         """
         with self._lock:
             call = self._calls.get(call_id.strip())
@@ -198,7 +198,7 @@ class LiveKitCallManager:
             }
         )
 
-        # Trigger AI audio inspection worker if scam detection is active
+        # Trigger audio inspection worker if scam detection is active
         if call.ai_detection_active:
             self._start_ai_worker(call)
 
@@ -251,7 +251,7 @@ class LiveKitCallManager:
         self, call_id: str, user_id: Optional[str] = None, reason: Optional[str] = None
     ) -> LiveKitCallDetail:
         """
-        Ends an active or ongoing call, disconnecting participants and tearing down AI workers.
+        Ends an active or ongoing call, disconnecting participants and tearing down detection workers.
         """
         with self._lock:
             call = self._calls.get(call_id.strip())
@@ -386,14 +386,14 @@ class LiveKitCallManager:
             pass
 
     def _start_ai_worker(self, call: LiveKitCallDetail) -> None:
-        """Launches the LiveKit server-side AI scam detection worker for the active room."""
+        """Launches the LiveKit server-side scam detection worker for the active room."""
         from app.services.livekit_worker import get_worker_manager
 
         worker_manager = get_worker_manager()
         worker_manager.start_worker_for_call(call)
 
     def _stop_ai_worker(self, call_id: str) -> None:
-        """Stops the AI scam detection worker associated with the given call_id."""
+        """Stops the scam detection worker associated with the given call_id."""
         from app.services.livekit_worker import get_worker_manager
 
         worker_manager = get_worker_manager()

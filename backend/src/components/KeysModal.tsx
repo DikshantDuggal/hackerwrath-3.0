@@ -6,7 +6,7 @@ interface KeysModalProps {
   onClose: () => void;
 }
 
-const ENV_TEMPLATE = `# Sarvam AI Configuration (Speech-to-Text)
+const ENV_TEMPLATE = `# Sarvam Configuration (Speech-to-Text)
 SARVAM_API_KEY="your_sarvam_api_key_here"
 SARVAM_BASE_URL="https://api.sarvam.ai"
 SARVAM_STT_MODEL="saaras:v3"
@@ -22,8 +22,8 @@ TELEGRAM_AUTHORIZED_USERS=""
 # TWILIO_ACCOUNT_SID="your_sid_here"
 # TWILIO_AUTH_TOKEN="your_token_here"
 
-# Optional Gemini AI Director
-# GEMINI_API_KEY="your_gemini_key_here"`;
+# Optional Contextual Intent Engine
+# ENABLE_LIVE_SARVAM_LLM="false"`;
 
 type HealthCheck = { state: 'checking' | 'ok' | 'demo' | 'offline'; text: string };
 
@@ -74,7 +74,7 @@ export default function KeysModal({ isOpen, onClose }: KeysModalProps) {
       name: 'Contextual detector',
       tag: 'Built in',
       tone: 'on',
-      body: 'Reads what the caller is after and ignores safety advice like “never share your OTP”. A Gemini key is optional.',
+      body: 'Reads what the caller is after and ignores safety advice like “never share your OTP”. Runs locally out of the box with no extra API key.',
     },
     {
       name: 'Telegram alerts',

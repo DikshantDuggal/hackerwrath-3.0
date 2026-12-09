@@ -21,7 +21,7 @@ Scoring & Calibration Documentation:
    - Returns `risk_level="UNKNOWN"` and `status="insufficient_evidence"` when:
      a) `transcript_confidence < settings.min_transcript_confidence` (poor audio/STT quality), OR
      b) The transcript is too brief (< 3 words) or contains only isolated keywords (e.g. "OTP"), OR
-     c) The Contextual AI service failed (`TIMEOUT`, `MALFORMED_OUTPUT`, `UNAVAILABLE`) AND
+     c) The Contextual Intent service failed (`TIMEOUT`, `MALFORMED_OUTPUT`, `UNAVAILABLE`) AND
         rule-based evidence alone is insufficient to establish risk.
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ from app.services.alert_service import AlertService
 
 
 class RiskScorer:
-    """Combines rule-based evidence, contextual AI analysis, and sensitive info detection."""
+    """Combines rule-based evidence, contextual intent analysis, and sensitive info detection."""
 
     def __init__(
         self,
@@ -212,17 +212,17 @@ class RiskScorer:
                         )
                     )
 
-        # Collect contextual AI reasons & evidence
+        # Collect contextual intent reasons & evidence
         if contextual_result.possible_impersonation and contextual_result.claimed_organisation:
             reasons.append(
-                f"Contextual AI detected possible impersonation of {contextual_result.claimed_organisation}."
+                f"Contextual Intent Engine detected possible impersonation of {contextual_result.claimed_organisation}."
             )
         for req in contextual_result.money_or_sensitive_requests:
-            msg = f"Contextual AI identified sensitive/financial solicitation: {req}."
+            msg = f"Contextual Intent Engine identified sensitive/financial solicitation: {req}."
             if msg not in reasons:
                 reasons.append(msg)
         for threat in contextual_result.threats_urgency_manipulation:
-            msg = f"Contextual AI identified coercive manipulation: {threat}."
+            msg = f"Contextual Intent Engine identified coercive manipulation: {threat}."
             if msg not in reasons:
                 reasons.append(msg)
         for prot in contextual_result.protective_or_legitimate_explanations:
@@ -407,7 +407,7 @@ class RiskScorer:
             )
 
         # ---------------------------------------------------------------------
-        # UNKNOWN CONDITION 3: AI service failure (timeout / malformed / unavailable)
+        # UNKNOWN CONDITION 3: Upstream intent service failure (timeout / malformed / unavailable)
         # ---------------------------------------------------------------------
         ai_failed = contextual_result.service_status in (
             "TIMEOUT",
@@ -416,7 +416,7 @@ class RiskScorer:
         )
         if ai_failed and rule_result.rule_score < 45.0 and not sens_res.is_solicitation:
             reasons.append(
-                f"Contextual AI service status is {contextual_result.service_status} and rule-based evidence alone is insufficient for a reliable classification."
+                f"Contextual Intent service status is {contextual_result.service_status} and rule-based evidence alone is insufficient for a reliable classification."
             )
             limitations.append(
                 f"Contextual intent service encountered {contextual_result.service_status}; fallback heuristics applied."
@@ -430,7 +430,7 @@ class RiskScorer:
                 confidence=0.30,
                 caption=contextual_result.contextual_caption,
                 reasons=reasons,
-                explanation=f"Contextual AI service returned {contextual_result.service_status}; available evidence is inconclusive.",
+                explanation=f"Contextual Intent service returned {contextual_result.service_status}; available evidence is inconclusive.",
                 indicators=indicators,
                 evidence=evidence,
                 counter_evidence=counter_evidence,

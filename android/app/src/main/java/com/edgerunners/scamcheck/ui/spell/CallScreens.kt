@@ -215,7 +215,7 @@ fun EarScreen(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                "AI Scam Shield Active - Real-time fraud analysis enabled",
+                "Guardian Shield Active - Real-time fraud analysis enabled",
                 style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                 color = c.nightMuted,
                 textAlign = TextAlign.Center,

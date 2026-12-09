@@ -8,16 +8,16 @@ This document contains every exact path, terminal command, browser URL, and a sc
 
 | Component | Absolute File Path | Description |
 | :--- | :--- | :--- |
-| **Project Root** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0` | Main Git repository root |
-| **Unified Web Preview** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\preview.html` | Source for the full Android + Web unified interface |
-| **Backend Directory** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend` | FastAPI server, RAG pipeline, ML models & test suite |
-| **FastAPI Entrypoint** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend\app\main.py` | FastAPI application factory, routing & static file mounts |
-| **RAG Scam Engine** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend\app\rag\service.py` | Semantic vector search, MiniLM embedding & classifier |
-| **RAG Vector Store** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend\vector_store\index_metadata.jsonl` | 2,841 reference phone fraud dialogues & metadata |
-| **Native Android Source** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\android` | Jetpack Compose native Android implementation |
-| **Android Tab Specs** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\android\app\src\main\java\com\edgerunners\scamcheck\ui\spell\TabsScreen.kt` | Native Android Compose bottom navigation & wipe effects |
-| **Android Guardian Code** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\android\app\src\main\java\com\edgerunners\scamcheck\ui\spell\Guardian.kt` | Native trigonometric guardian morphing canvas equations |
-| **Backend Test Suite** | `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend\tests` | 60 automated unit tests (RAG, live ingest, rules, calls) |
+| **Project Root** | `D:\edgerunner guardian frontend` | Main Git repository root |
+| **Unified Web Preview** | `D:\edgerunner guardian frontend\preview.html` | Source for the full Android + Web unified interface |
+| **Backend Directory** | `D:\edgerunner guardian frontend\backend` | FastAPI server, RAG pipeline, ML models & test suite |
+| **FastAPI Entrypoint** | `D:\edgerunner guardian frontend\backend\app\main.py` | FastAPI application factory, routing & static file mounts |
+| **RAG Scam Engine** | `D:\edgerunner guardian frontend\backend\app\rag\service.py` | Semantic vector search, MiniLM embedding & classifier |
+| **RAG Vector Store** | `D:\edgerunner guardian frontend\backend\vector_store\index_metadata.jsonl` | 2,841 reference phone fraud dialogues & metadata |
+| **Native Android Source** | `D:\edgerunner guardian frontend\android` | Jetpack Compose native Android implementation |
+| **Android Tab Specs** | `D:\edgerunner guardian frontend\android\app\src\main\java\com\edgerunners\scamcheck\ui\spell\TabsScreen.kt` | Native Android Compose bottom navigation & wipe effects |
+| **Android Guardian Code** | `D:\edgerunner guardian frontend\android\app\src\main\java\com\edgerunners\scamcheck\ui\spell\Guardian.kt` | Native trigonometric guardian morphing canvas equations |
+| **Backend Test Suite** | `D:\edgerunner guardian frontend\backend\tests` | 60 automated unit tests (RAG, live ingest, rules, calls) |
 
 ---
 
@@ -41,14 +41,14 @@ If you ever restart your computer or need to launch from scratch, open **PowerSh
 
 ### Terminal 1: Start Backend & RAG Server
 ```powershell
-cd C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend
+cd D:\edgerunner guardian frontend\backend
 $env:HF_HOME = "D:\huggingface_cache"
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 ### Terminal 2: Run All 60 Unit Tests (Show Teacher Code Quality)
 ```powershell
-cd C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0\backend
+cd D:\edgerunner guardian frontend\backend
 $env:HF_HOME = "D:\huggingface_cache"
 python -m unittest discover tests
 ```

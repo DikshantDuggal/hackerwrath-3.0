@@ -164,7 +164,7 @@ class TestLiveKitCalling(unittest.TestCase):
         self.assertTrue(len(caller_token_data["token"]) > 20)
         self.assertEqual(caller_token_data["room_id"], room_id)
         self.assertEqual(caller_token_data["participant_identity"], "caller1")
-        self.assertIn("ai guardian is active", caller_token_data["ai_notice"].lower())
+        self.assertIn("edgerunner guardian is active", caller_token_data["ai_notice"].lower())
 
         # Valid token for receiver
         t_receiver = self.client.post(

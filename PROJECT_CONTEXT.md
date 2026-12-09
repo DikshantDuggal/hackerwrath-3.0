@@ -1,12 +1,12 @@
-# Edgerunners: Live Scam Call Protection — AI Agent Handoff
+# Edgerunners: Live Scam Call Protection — Architecture Specification
 
 Last consolidated: 22 October 2026
 
 ## 1. Read this first
 
-This document consolidates the project discussion into a self-contained handoff for another AI agent. It describes a planned hackathon implementation, not a tested or deployed application. No project repository or working source code was inspected in this conversation.
+This document consolidates the project discussion into a self-contained engineering specification. It describes a planned hackathon implementation, not a tested or deployed application. No project repository or working source code was inspected in this conversation.
 
-**Latest explicit user decision:** use a keyword/phrase-based Python engine together with an AI API to assess whether a call contains scam requests. Use Sarvam for live Hindi, Punjabi, and English speech recognition. Build the Android application in Kotlin.
+**Latest explicit user decision:** use a keyword/phrase-based Python engine together with a cloud inference API to assess whether a call contains scam requests. Use Sarvam for live Hindi, Punjabi, and English speech recognition. Build the Android application in Kotlin.
 
 **Current proposed calling architecture:** Twilio-routed calls, inspired by Scout. Earlier planning files described a LiveKit marketplace demo. That is an alternative architecture, not an additional required layer. Do not silently combine the two or treat the earlier LiveKit files as the final Twilio specification.
 
@@ -19,7 +19,7 @@ This document consolidates the project discussion into a self-contained handoff 
 | Live scam detection for nontechnical users | User objective |
 | Hindi, Punjabi, English through Sarvam | User requirement |
 | Kotlin Android app | User choice |
-| Python keyword engine + AI API | Latest explicit user choice |
+| Python keyword engine + inference API | Latest explicit user choice |
 | Twilio calling | Original user proposal and current working direction |
 | FastAPI, asynchronous worker, reviewed local warnings | Recommended implementation |
 | Sarvam-105B as contextual detector | Candidate, not a mandatory user-selected provider |
@@ -52,7 +52,7 @@ Scout: live scam call protection:
 - https://github.com/ColinSica/scout
 - https://scout-csica.vercel.app/how-it-works
 
-Scout's Devpost description says incoming calls are forwarded through its service, each call uses a Twilio conference, a Python engine streams transcription, and rules plus Claude assess the conversation. It describes holding the caller while privately warning the protected member.
+Scout's Devpost description says incoming calls are forwarded through its service, each call uses a Twilio conference, a Python engine streams transcription, and rules plus an inference engine assess the conversation. It describes holding the caller while privately warning the protected member.
 
 The linked GitHub repository returned 404 during this conversation. The website's how-it-works page was inaccessible through the browsing tool. The exact source implementation, transcription vendor, license, and reusable code were not verified. Twilio Media Streams is a documented implementation approach for our version; it was not confirmed from Scout's source.
 
@@ -155,7 +155,7 @@ Do not treat isolated words such as army, PIN, scan, or OTP as conclusive. A phr
 
 ### 7.2 Contextual AI assessment
 
-The user has selected an AI API, not a final vendor. Define a provider-neutral async detector adapter. Sarvam-105B is one candidate; retain Claude if a genuinely working inherited implementation already uses it. Benchmark before selecting.
+The user has selected a detection API, not a final vendor. Define a provider-neutral async detector adapter. Sarvam-105B is one candidate; retain any verified inherited detector adapter if one already exists. Benchmark before selecting.
 
 Send recent stable turns, the current partial when appropriate, and known roles/payment context. Periodically assess finalized speech even without keyword hits so indirect requests are not systematically missed.
 
@@ -340,12 +340,12 @@ Use one always-on Linux host for API/streaming processes and public HTTPS/WSS en
 
 Measure total cost across Twilio numbers, forwarding/carrier charges, call legs, conference usage, Media Streams, Sarvam STT, detector tokens, and hosting. Earlier roughly Rs 6 per 10-minute estimate covered assumed Sarvam usage only, not the full service. Confirm current pricing and quota before rehearsals.
 
-## 15. Open decisions for the next agent
+## 15. Open architectural decisions
 
 1. Is there an accessible working source repository, or only reference material?
 2. Is final call coverage carrier-forwarded calls, a direct service number, or in-app calls?
 3. Are Indian number provisioning/forwarding and SDK incoming delivery working?
-4. Which contextual AI provider is available and fastest on our language cases?
+4. Which contextual inference provider is available and fastest on our language cases?
 5. Is the first demo marketplace-specific or general call protection?
 6. Are automatic hold and private announcements required for MVP?
 7. Which Android phone/version, host, and auth approach will the team use?
@@ -374,6 +374,6 @@ Previously consulted during this conversation; recheck details when implementing
 - NPCI fraud guidance: https://www.npci.org.in/fraud-awareness
 - LiveKit alternative raw audio: https://docs.livekit.io/transport/media/raw-tracks/
 
-## 17. Immediate instruction to an implementing AI agent
+## 17. Implementation checklist for engineers
 
-Read this file and inspect the actual repository before editing. Report what already works. Preserve the latest user-selected hybrid Python-rules-plus-AI approach. Establish a real call, attach a caller-specific audio stream, and demonstrate live Sarvam partial transcripts first. Then add a synthetic authenticated warning, connect detection policy, and verify the end-to-end user action. Keep evidence, limitations, and updated contracts alongside the implementation.
+Read this file and inspect the actual repository before editing. Report what already works. Preserve the latest user-selected hybrid Python-rules-plus-inference approach. Establish a real call, attach a caller-specific audio stream, and demonstrate live Sarvam partial transcripts first. Then add a synthetic authenticated warning, connect detection policy, and verify the end-to-end user action. Keep evidence, limitations, and updated contracts alongside the implementation.

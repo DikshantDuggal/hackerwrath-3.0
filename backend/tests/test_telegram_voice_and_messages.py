@@ -47,8 +47,8 @@ class MockVoiceSTTProvider(BaseSpeechToTextProvider):
 class TestTelegramVoiceAndMessages(unittest.TestCase):
     def setUp(self) -> None:
         self.settings = Settings(
-            telegram_bot_token="8791679803:AAHZ-MOCK-TEST-TOKEN",
-            telegram_chat_id="7391483991",
+            telegram_bot_token="0000000000:AAFakeMockTelegramTokenForTesting",
+            telegram_chat_id="1000000001",
             telegram_alerts_enabled=True,
             sarvam_api_key="",
         )
@@ -74,8 +74,8 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
             "update_id": 1001,
             "message": {
                 "message_id": 201,
-                "from": {"id": 7391483991, "first_name": "TestUser"},
-                "chat": {"id": 7391483991, "type": "private"},
+                "from": {"id": 1000000001, "first_name": "TestUser"},
+                "chat": {"id": 1000000001, "type": "private"},
                 "text": "Your bank account will be blocked. Tell me your OTP immediately.",
             },
         }
@@ -89,7 +89,7 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
         # Confirm response was dispatched to chat
         self.assertGreaterEqual(len(self.dispatched_messages), 1)
         last_msg = self.dispatched_messages[-1]
-        self.assertEqual(str(last_msg["chat_id"]), "7391483991")
+        self.assertEqual(str(last_msg["chat_id"]), "1000000001")
         self.assertIn("CRITICAL", last_msg["text"])
 
     def test_02_voice_note_transcription_and_scam_analysis(self) -> None:
@@ -100,8 +100,8 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
                 "update_id": 1002,
                 "message": {
                     "message_id": 202,
-                    "from": {"id": 7391483991, "first_name": "TestVoiceUser"},
-                    "chat": {"id": 7391483991, "type": "private"},
+                    "from": {"id": 1000000001, "first_name": "TestVoiceUser"},
+                    "chat": {"id": 1000000001, "type": "private"},
                     "voice": {
                         "file_id": "voice_file_abc123",
                         "duration": 4,
@@ -126,8 +126,8 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
             "update_id": 1003,
             "message": {
                 "message_id": 203,
-                "from": {"id": 7391483991},
-                "chat": {"id": 7391483991},
+                "from": {"id": 1000000001},
+                "chat": {"id": 1000000001},
                 "text": "/help",
             },
         }
@@ -140,8 +140,8 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
             "update_id": 1004,
             "message": {
                 "message_id": 204,
-                "from": {"id": 7391483991},
-                "chat": {"id": 7391483991},
+                "from": {"id": 1000000001},
+                "chat": {"id": 1000000001},
                 "text": "/status",
             },
         }
@@ -155,8 +155,8 @@ class TestTelegramVoiceAndMessages(unittest.TestCase):
             "update_id": 9999,
             "message": {
                 "message_id": 301,
-                "from": {"id": 7391483991},
-                "chat": {"id": 7391483991},
+                "from": {"id": 1000000001},
+                "chat": {"id": 1000000001},
                 "text": "Hello, how are you?",
             },
         }

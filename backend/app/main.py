@@ -1,6 +1,6 @@
 """
-FastAPI Application Entrypoint for the AI-Powered Scam-Call Detection Backend.
-Run locally in VS Code / Google Antigravity with:
+FastAPI Application Entrypoint for the EdgeRunner Guardian Scam-Call Detection Backend.
+Run locally in VS Code / Local Terminal with:
     uvicorn app.main:app --reload --port 8000
 """
 from __future__ import annotations
@@ -33,9 +33,9 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "Backend-only AI-powered multilingual scam-call detection system "
-            "combining Sarvam AI Saaras STT, negation-aware Rule-Based Engine, "
-            "Contextual AI Director, Cross-Call Keyword Synchronization, "
+            "ML-powered multilingual scam-call detection system "
+            "combining Sarvam Saaras STT, negation-aware Rule-Based Engine, "
+            "Contextual Intent Engine, Cross-Call Keyword Synchronization, "
             "Telegram Audio Bridge & Ingestion Gateway, and Calibrated Risk Scoring."
         ),
     )

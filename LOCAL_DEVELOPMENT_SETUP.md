@@ -54,7 +54,7 @@ To prevent `C:` disk exhaustion, configure your environment variables to point d
   ```
 
 ### 3.2 Python 3.11 Runtime
-* **Location:** `C:\Users\diksh\AppData\Local\Programs\Python\Python311\python.exe`
+* **Location:** `%LOCALAPPDATA%\Programs\Python\Python311\python.exe`
 * **Verify:**
   ```powershell
   python --version

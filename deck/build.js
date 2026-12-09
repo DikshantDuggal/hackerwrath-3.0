@@ -8,7 +8,8 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const sharp = require("sharp");
 const JSZip = require("jszip");
 const md = require("react-icons/md");
-const { applyTheme } = require("C:/Users/OMEN/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/local-agent-mode-sessions/skills-plugin/fc66c114-7001-4eeb-8421-c70f5620cd5f/f2c4dc56-9673-4ca2-99cb-079380614abf/skills/pptx/scripts/apply_theme.js");
+let applyTheme = async () => {};
+try { ({ applyTheme } = require("./apply_theme")); } catch (_) {}
 
 const OUT = path.join(__dirname, "Edgerunners-Pitch.pptx");
 const W = 13.333, H = 7.5;

@@ -1,7 +1,7 @@
 """
 Comprehensive Automated Test Suite for the AI-Powered Scam-Call Detection Backend.
 Compatible with both `pytest -v` and `python3 -m unittest discover -s tests -v`.
-All external APIs (Sarvam Saaras STT and Sarvam-105B Contextual AI) are mocked in unit tests
+All external APIs (Sarvam Saaras STT and Contextual Intent Engine) are mocked in unit tests
 so the test suite runs deterministically with zero paid API calls.
 """
 from __future__ import annotations
@@ -668,7 +668,7 @@ class ScamCallBackendTestSuite(unittest.TestCase):
 
         tg_settings = Settings(
             sarvam_api_key="",
-            telegram_bot_token="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11",
+            telegram_bot_token="0000000000:AAFakeMockTelegramTokenForTesting_01",
             telegram_chat_id="-100987654321",
             telegram_alerts_enabled=True,
             telegram_alert_threshold="HIGH",
@@ -695,7 +695,7 @@ class ScamCallBackendTestSuite(unittest.TestCase):
         self.assertEqual(len(sent_messages), 1)
 
         sent_text = sent_messages[0]["payload"]["text"]
-        self.assertIn("SURAKSHA AI SCAM SHIELD", sent_text)
+        self.assertIn("SURAKSHA GUARDIAN SHIELD", sent_text)
         self.assertIn("call_scam_202", sent_text)
         self.assertIn("Telephony Limitation Warning", sent_text)
 
@@ -945,7 +945,7 @@ class ScamCallBackendTestSuite(unittest.TestCase):
     # -------------------------------------------------------------------------
     def test_27_contextual_evaluation_of_statements_a_to_f(self) -> None:
         """
-        Validates the 6 explicit benchmark statements from the ScamShield AI requirements:
+        Validates the 6 explicit benchmark statements from the EdgeRunner Guardian benchmark requirements:
         Statement A: 'Never share your OTP with anyone.' -> Protective advice (LOW).
         Statement B: 'Tell me the OTP you just received so I can verify your bank account.' -> Credential theft (HIGH/CRITICAL).
         Statement C: 'Your OTP for logging into your account is 123456.' -> Inbound notification (LOW).
@@ -1160,7 +1160,7 @@ class ScamCallBackendTestSuite(unittest.TestCase):
             broadcaster = DashboardBroadcaster()
             tg_settings = Settings(
                 telegram_bot_token="test_token_123",
-                telegram_chat_id="7391483991",
+                telegram_chat_id="1000000001",
                 telegram_alerts_enabled=True,
             )
             tg_service = TelegramAlertService(settings=tg_settings, http_transport=mock_transport)

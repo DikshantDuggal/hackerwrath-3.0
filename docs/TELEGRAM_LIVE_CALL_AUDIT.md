@@ -2,7 +2,7 @@
 
 **Date:** October 2026  
 **Platform:** Windows 11 (Python 3.11.9, Node.js v24.20.0)  
-**Workspace:** `C:\Users\diksh\.gemini\antigravity\scratch\hackerwrath-3.0`  
+**Workspace:** `D:\edgerunner guardian frontend`  
 **Git Branch:** `backend/dikshant`  
 
 ---
@@ -28,7 +28,7 @@ A complete non-destructive audit of the EdgeRunners repository, the external Tel
    - **Key Pipeline Gap:** Live audio ingestion (`LiveAudioSession` -> `ConversationManager`) was calling only `RulesEngine` and `ContextualAnalyzer`; `RAGScamClassifier` was omitted from the live loop.
 4. **Active Credentials:**
    - `SARVAM_API_KEY`: Configured and verified (`saaras:v3`).
-   - `TELEGRAM_BOT_TOKEN`: Configured and verified (`@EdgingToRunner_bot`, Chat ID `7391483991`).
+   - `TELEGRAM_BOT_TOKEN`: Configured and verified (`@your_guardian_bot`, Chat ID `<YOUR_CHAT_ID>`).
 5. **System Storage Constraint:**
    - Drive `C:` has **<200 MB free**.
    - Drive `D:` has **81.4 GB free**.
@@ -42,7 +42,7 @@ A complete non-destructive audit of the EdgeRunners repository, the external Tel
 |---|---|---|---|---|
 | **1** | Telegram Bridge (Personal Call Audio) | **BLOCKED BY EXTERNAL REQUIREMENT** | `app/api/routes_live_ingest.py`, external `bridge.py` | `py-tgcalls` cannot hook into Telegram Desktop calls. Requires dedicated MTProto account and answers calls directly. |
 | **2** | Local Mic & Remote Audio Capture | **PARTIALLY IMPLEMENTED** | `src/components/LiveVoiceTester.tsx`, `app/services/live_audio_processor.py` | Local mic captures at 16kHz via browser `getUserMedia`. Remote caller audio has no capture adapter (needs WASAPI loopback). |
-| **3** | Sarvam AI STT Integration | **VERIFIED WORKING** (Unit/Offline) | `app/services/transcription_service.py`, `app/core/config.py` | `saaras:v3` integration loaded. Offline simulation passed. Validated with live API key in `.env`. |
+| **3** | Sarvam STT Integration | **VERIFIED WORKING** (Unit/Offline) | `app/services/transcription_service.py`, `app/core/config.py` | `saaras:v3` integration loaded. Offline simulation passed. Validated with live API key in `.env`. |
 | **4** | Multilingual Dataset Preparation | **VERIFIED WORKING** | `scripts/prepare_multilingual_dataset.py`, `data/` | 13,277 train, 2,841 val, 2,849 test records generated with dialogue grouping to prevent cross-lingual leakage. |
 | **5** | Trained Baseline Classifier | **VERIFIED WORKING** | `scripts/train_baseline.py`, `vector_store/tfidf_logistic_baseline.joblib` | 25k feature TF-IDF + Logistic Regression. 100% accuracy on validation set, ~1.1ms latency. |
 | **6** | Persistent RAG Index & Embeddings | **PARTIALLY IMPLEMENTED** | `app/rag/retriever.py`, `vector_store/index_embeddings.npz` | 2,841 docs indexed in NumPy cosine index (<2ms lookup). Full 13,277 train set index pending. Model is English-only (`all-MiniLM-L6-v2`). |
@@ -50,7 +50,7 @@ A complete non-destructive audit of the EdgeRunners repository, the external Tel
 | **8** | Dynamic Scam-Risk Scoring | **VERIFIED WORKING** | `app/services/risk_scorer.py`, `app/services/rules_engine.py` | 0–100 scale, LOW/MEDIUM/HIGH/CRITICAL/UNKNOWN levels. Protective advice damping and keyword sync active. |
 | **9** | FastAPI Endpoints & WebSockets | **VERIFIED WORKING** | `app/main.py`, `app/api/routes_live_ingest.py` | REST routes and WebSockets (`/browser-stream`, `/internal/live/ingest`, `/events`) tested under Uvicorn. |
 | **10** | Hearing Mode Frontend | **IMPLEMENTED BUT NOT VERIFIED** (Live Call) | `src/components/LiveVoiceTester.tsx`, `src/components/RiskDisplay.tsx` | Dark obsidian/purple UI, audio level meter, progressive captions, Telegram badge. |
-| **11** | Telegram Bot Alerts | **VERIFIED WORKING** | `app/services/telegram_service.py`, `app/api/routes_telegram.py` | PII scrubbing, 180s incident deduplication, escalation overrides. Connected to `@EdgingToRunner_bot`. |
+| **11** | Telegram Bot Alerts | **VERIFIED WORKING** | `app/services/telegram_service.py`, `app/api/routes_telegram.py` | PII scrubbing, 180s incident deduplication, escalation overrides. Connected to `@your_guardian_bot`. |
 | **12** | Session Lifecycle & Privacy | **VERIFIED WORKING** | `app/repositories/conversation_repository.py` | 3600s TTL auto-purging, bounded async queues, in-memory transient audio processing. |
 | **13** | Automated Test Suite | **VERIFIED WORKING** | `backend/tests/` | **53/53 tests pass** across RAG, STT, Telegram, Ingest, and Scorer. |
 
@@ -84,7 +84,7 @@ ConversationManager (Session Context & TTL State)
                ▼
 RiskScorer (Composite 0-100 Score, Risk Level & Recommendations)
    ├── DashboardBroadcaster -> WebSocket (/internal/live/events) -> Hearing Mode UI
-   └── TelegramAlertService -> Telegram Bot (@EdgingToRunner_bot) [if High/Critical]
+   └── TelegramAlertService -> Telegram Bot (@your_guardian_bot) [if High/Critical]
 ```
 
 ---

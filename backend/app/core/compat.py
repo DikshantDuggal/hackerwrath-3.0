@@ -1,6 +1,6 @@
 """
 Compatibility layer that uses native FastAPI & Pydantic v2 when installed
-(e.g. in VS Code / Google Antigravity via `pip install -r requirements.txt`),
+(e.g. in VS Code / Local Terminal via `pip install -r requirements.txt`),
 and provides a lightweight standard-library fallback for bare Python environments
 so the entire test suite and ASGI router can run anywhere.
 """

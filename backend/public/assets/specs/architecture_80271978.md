@@ -1,6 +1,6 @@
 # Edgerunners Live Scam Protection: Architecture
 
-How the demo is built, end to end. Read this with `AGENTS.md` (rules for coding agents) and `docs/build-plan.md` (what to build, in order). Requirement numbers like R4 and A11 refer to *Edgerunners-Scam-Protection-Requirements-v1.2*.
+How the demo is built, end to end. Read this with `AGENTS.md` (engineering rules for contributors) and `docs/build-plan.md` (what to build, in order). Requirement numbers like R4 and A11 refer to *Edgerunners-Scam-Protection-Requirements-v1.2*.
 
 Facts about Sarvam and LiveKit were checked against their docs on 22 Oct 2026 (links at the end). Anything marked **(verify)** wasn't confirmed in the docs; check it during the morning risk test before building on it.
 

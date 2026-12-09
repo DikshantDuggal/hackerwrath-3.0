@@ -39,7 +39,7 @@ enum class LiveKitCallStatus {
 /**
  * LiveKit Cloud WebRTC Internet Calling Controller.
  * Manages room lifecycle, participant track subscription, microphone publishing,
- * and audio routing for AI scam-protected voice calls.
+ * and audio routing for real-time scam-protected voice calls.
  */
 class LiveKitCallController(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -67,7 +67,7 @@ class LiveKitCallController(private val context: Context) {
     val roomId: String? get() = currentRoomId
 
     val consentNotice: String =
-        "AI Scam Protection is active on this call. Audio is analyzed in real time to detect fraudulent patterns."
+        "Guardian Call Protection is active on this call. Audio is analyzed in real time to detect fraudulent patterns."
 
     /**
      * Connects to a LiveKit room using the given server URL and authorized participant token.

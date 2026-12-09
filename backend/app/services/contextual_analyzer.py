@@ -1,5 +1,5 @@
 """
-Contextual AI Analysis Module ("Contextual Director").
+Contextual Intent Analysis Module ("Contextual Director").
 Examines the transcript and recent conversation history to assess caller intent,
 extract structured entities, generate a live contextual caption, and validate
 outputs with Pydantic while handling malformed responses, timeouts, and service errors.
@@ -29,7 +29,7 @@ from app.services.rules_engine import (
 
 logger = get_logger("scam_detector.contextual_analyzer")
 
-CONTEXTUAL_DIRECTOR_SYSTEM_PROMPT = """You are a Contextual AI Director analyzing phone call transcripts for scam intent across English, Hindi, and Punjabi.
+CONTEXTUAL_DIRECTOR_SYSTEM_PROMPT = """You are a Contextual Intent Engine analyzing phone call transcripts for scam intent across English, Hindi, and Punjabi.
 Assess the caller's underlying intent rather than merely matching keywords.
 Distinguish clearly between:
 - SCAM_SOLICITATION: Asking the listener to share an OTP/PIN/password, scan a QR code to receive money, install remote-access software, or pay under threat of arrest/account suspension.
@@ -40,16 +40,16 @@ Return strictly valid JSON matching ContextualAIWireSchema."""
 
 
 class ContextualServiceTimeoutError(TimeoutError):
-    """Raised when the upstream AI model times out."""
+    """Raised when the upstream inference model times out."""
 
 
 class ContextualServiceUnavailableError(RuntimeError):
-    """Raised when the upstream AI model is unreachable or returns 5xx."""
+    """Raised when the upstream inference model is unreachable or returns 5xx."""
 
 
 class ContextualAnalyzer:
     """
-    Contextual AI Director that analyses transcript + conversation history.
+    Contextual Intent Engine that analyses transcript + conversation history.
     Supports injected `llm_callable` for testing timeouts, malformed JSON, and live API calls.
     """
 
@@ -79,9 +79,9 @@ class ContextualAnalyzer:
             dumped = validated.model_dump()
             return ContextualAnalysisOutput(**dumped, service_status="OK")
         except (ValidationError, ValueError, TypeError, json.JSONDecodeError) as exc:
-            logger.warning("Malformed contextual AI output rejected: %s", type(exc).__name__)
+            logger.warning("Malformed contextual intent output rejected: %s", type(exc).__name__)
             return ContextualAnalysisOutput(
-                contextual_caption="Contextual AI returned malformed output; relying on rule evidence",
+                contextual_caption="Contextual Intent Engine returned malformed output; relying on rule evidence",
                 intent_classification="INSUFFICIENT_CONTEXT",
                 intent_risk_score=0.0,
                 model_confidence=0.0,
@@ -89,7 +89,7 @@ class ContextualAnalyzer:
             )
 
     def _call_live_sarvam_chat(self, transcript: str, history: List[str]) -> str:
-        """Invokes Sarvam AI chat completions (sarvam-105b) for structured contextual intent."""
+        """Invokes Sarvam chat completions (sarvam-105b) for structured contextual intent."""
         url = f"{self.settings.sarvam_base_url.rstrip('/')}/v1/chat/completions"
         user_content = (
             f"Transcript to analyze: {transcript}\n"
@@ -152,25 +152,25 @@ class ContextualAnalyzer:
                 raw_response = self.llm_callable(cleaned, history)
                 return self.parse_and_validate_llm_json(raw_response)
             except (ContextualServiceTimeoutError, TimeoutError):
-                logger.warning("Contextual AI analysis timed out")
+                logger.warning("Contextual Intent analysis timed out")
                 return ContextualAnalysisOutput(
-                    contextual_caption="Contextual AI timed out; assessment degraded",
+                    contextual_caption="Contextual Intent Engine timed out; assessment degraded",
                     intent_classification="INSUFFICIENT_CONTEXT",
                     intent_risk_score=0.0,
                     model_confidence=0.0,
                     service_status="TIMEOUT",
                 )
             except Exception as exc:
-                logger.warning("Contextual AI service unavailable: %s", type(exc).__name__)
+                logger.warning("Contextual Intent service unavailable: %s", type(exc).__name__)
                 return ContextualAnalysisOutput(
-                    contextual_caption="Contextual AI service unavailable",
+                    contextual_caption="Contextual Intent service unavailable",
                     intent_classification="INSUFFICIENT_CONTEXT",
                     intent_risk_score=0.0,
                     model_confidence=0.0,
                     service_status="UNAVAILABLE",
                 )
 
-        # 2. Live Sarvam AI contextual call (if live API key configured and ENABLE_LIVE_SARVAM_LLM=true)
+        # 2. Live Sarvam contextual call (if live API key configured and ENABLE_LIVE_SARVAM_LLM=true)
         if self.settings.has_live_sarvam_key and self.settings.enable_live_sarvam_llm:
             try:
                 raw_response = self._call_live_sarvam_chat(cleaned, history)

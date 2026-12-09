@@ -319,14 +319,14 @@ fun DiagnosticsSheet(
         val tgStatus = status?.telegramStatus ?: "DISCONNECTED"
         DiagnosticRow(
             title = "Telegram Bot Integration",
-            detail = if (tgConfigured) "Status: $tgStatus | Bot: @EdgingToRunner_bot" else "Not configured",
+            detail = if (tgConfigured) "Status: $tgStatus | Bot Connected" else "Not configured",
             ok = tgConfigured,
         )
 
         val sttOk = status?.sttWorking ?: false
         DiagnosticRow(
             title = "Speech-to-Text Pipeline",
-            detail = if (sttOk) "Sarvam AI Saaras:v3 (Multilingual STT)" else "Inactive",
+            detail = if (sttOk) "Sarvam Saaras:v3 (Multilingual STT)" else "Inactive",
             ok = sttOk,
         )
 
@@ -441,7 +441,7 @@ fun MessageAnalyzerSheet(
         )
 
         SpellButton(
-            if (analyzing) "Analyzing with EdgeRunner AI..." else "Scan & Analyze Risk",
+            if (analyzing) "Analyzing with EdgeRunner Shield..." else "Scan & Analyze Risk",
             onClick = { if (text.isNotBlank() && !analyzing) onAnalyze(text) },
             Modifier.fillMaxWidth(),
             background = if (text.isNotBlank() && !analyzing) c.accent else c.off,

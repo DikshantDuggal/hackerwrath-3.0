@@ -167,7 +167,7 @@ class TelegramAlertService:
         caption_scrubbed = scrub_sensitive_pii(caption)
 
         message = (
-            f"{icon} <b>SURAKSHA AI SCAM SHIELD</b> {icon}\n\n"
+            f"{icon} <b>SURAKSHA GUARDIAN SHIELD</b> {icon}\n\n"
             f"<b>Status:</b> {level_str}\n"
             f"<b>Risk Score:</b> {int(round(risk_score))}/100\n"
             f"<b>Call ID:</b> <code>{scrub_sensitive_pii(call_id)}</code>\n"
@@ -581,9 +581,9 @@ class TelegramAlertService:
 
             if cmd in ("/start", "/help"):
                 reply = (
-                    "🛡️ <b>Suraksha AI Scam Shield Bot</b>\n\n"
+                    "🛡️ <b>Suraksha Guardian Shield Bot</b>\n\n"
                     "<b>Supported Commands:</b>\n"
-                    "• <code>/status</code> - View backend STT, AI detector, and alert status\n"
+                    "• <code>/status</code> - View backend STT, scam detector, and alert status\n"
                     "• <code>/latest</code> - View latest call risk assessment\n"
                     "• <code>/mute</code> - Temporarily mute Telegram notifications\n"
                     "• <code>/unmute</code> - Re-enable Telegram notifications\n"

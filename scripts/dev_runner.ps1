@@ -38,7 +38,7 @@ $env:PATH = "D:\edgerunner_tools\HatchZip;D:\android-tools\android-sdk\emulator;
 
 $PythonExe = "$BackendDir\.venv\Scripts\python.exe"
 if (-not (Test-Path $PythonExe)) {
-    $PythonExe = "C:\Users\diksh\AppData\Local\Programs\Python\Python311\python.exe"
+    $PythonExe = "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
 }
 
 function Run-Tests {

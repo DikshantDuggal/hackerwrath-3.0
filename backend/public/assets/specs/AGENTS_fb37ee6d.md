@@ -1,6 +1,6 @@
 # AGENTS.md: Edgerunners Live Scam Protection
 
-Instructions for coding agents (Codex and others) working in this repo. Read this file fully, then `docs/architecture.md` and `docs/build-plan.md` before writing code.
+Engineering guidelines for contributors working in this repo. Read this file fully, then `docs/architecture.md` and `docs/build-plan.md` before writing code.
 
 ## What this is
 A 9-hour hackathon demo. A seller (Android app) and a buyer (web page) talk in an in-app call about a marketplace listing. A Python worker listens to the **buyer's** audio, sends it to Sarvam's realtime speech-to-text, and if the buyer asks the seller to scan a QR code, enter a UPI PIN or share an OTP, it warns the **seller only**: a chime and vibration within 2 s, then a spoken warning and full alert within 5 s. Calls run on LiveKit Cloud. Detection uses a fast phrase check plus Sarvam-105B. Nothing is stored.
